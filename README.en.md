@@ -101,19 +101,19 @@ base system is unpacked into an image file and set up with `arch-chroot` under Q
 
 ## Documentation
 
-The detailed documents are in German:
+More documentation:
 
-- [Architecture and generated files](docs/architektur.md)
-- [Live system](docs/live-system.md): live system only, live user and password, copytoram
-- [Your own mirror server](docs/spiegelserver.md): caching proxy, full mirror, package repo, permanent operation
-- [The graphical installer](docs/installer.md): partitioning, encryption, offline installation
-- [AI and containers](docs/ki-und-container.md): Ollama, models, Docker/Podman, Compose stacks
-- [Flatpak and Distrobox](docs/flatpak-und-distrobox.md)
-- [ARM and Raspberry Pi](docs/arm-und-raspberry-pi.md): platforms, disk images, requirements
-- [CMF Phone 1](docs/cmf-phone1.md): build the phone image, flash it, second stage
-- [Nothing desktop](docs/nothing-desktop.md): how nothing-de is built
-- [Project file (JSON)](docs/projektdatei.md): all settings
-- [Troubleshooting](docs/fehlerbehebung.md)
+- [Architecture and generated files](docs/en/architecture.md)
+- [Live system](docs/en/live-system.md): live system only, live user and password, copytoram
+- [Your own mirror server](docs/en/mirror-server.md): caching proxy, full mirror, package repo, permanent operation
+- [The graphical installer](docs/en/installer.md): partitioning, encryption, offline installation
+- [AI and containers](docs/en/ai-and-containers.md): Ollama, models, Docker/Podman, Compose stacks
+- [Flatpak and Distrobox](docs/en/flatpak-and-distrobox.md)
+- [ARM and Raspberry Pi](docs/en/arm-and-raspberry-pi.md): platforms, disk images, requirements
+- [CMF Phone 1](docs/en/cmf-phone1.md): build the phone image, flash it, second stage
+- [Nothing desktop](docs/en/nothing-desktop.md): how nothing-de is built
+- [Project file (JSON)](docs/en/project-file.md): all settings
+- [Troubleshooting](docs/en/troubleshooting.md)
 - [Changelog](CHANGELOG.md)
 
 ## Development
@@ -144,7 +144,7 @@ crates/
   distro-builder/                   GTK4/libadwaita interface (binary "distro-builder")
   distro-installer/                 graphical installer in the live system (binary "distro-installer")
   distro-installer-backend/         root backend of the installer (partitioning, pacstrap, bootloader)
-docs/                                documentation (German)
+docs/                                documentation (German; English in docs/en/)
 ```
 
 Please report bugs and ideas as an [issue](https://github.com/bonbon08/distro-builder/issues).
@@ -152,7 +152,7 @@ Please report bugs and ideas as an [issue](https://github.com/bonbon08/distro-bu
 ## Notes
 
 - Distro Builder is an independent project and is not affiliated with Arch Linux. Before publishing a distribution, read the [Arch Linux trademark policy](https://terms.archlinux.org/docs/trademark-policy/).
-- AUR packages cannot be included directly. Build them yourself and provide them through your own package repository on the [mirror server](docs/spiegelserver.md#eigenes-paket-repository).
+- AUR packages cannot be included directly. Build them yourself and provide them through your own package repository on the [mirror server](docs/en/mirror-server.md#your-own-package-repository).
 
 ## License
 
