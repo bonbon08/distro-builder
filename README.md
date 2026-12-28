@@ -1,5 +1,7 @@
 # Distro Builder
 
+**Deutsch** | [English](README.en.md)
+
 Baukasten für deine eigene Linux-Distribution auf Basis von **Arch Linux**. In einer
 GTK4/libadwaita-Oberfläche stellst du Name, Logo, Repositories, Pakete, Desktop, KI-Modelle
 und Container zusammen. Distro Builder erzeugt daraus eine bootfähige **ISO mit eigenem
