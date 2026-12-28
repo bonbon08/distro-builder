@@ -22,7 +22,7 @@ optdepends=('skopeo: Container-Images in die ISO packen'
             'rsync: vollständiger Spiegel für den eigenen Spiegelserver')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # Regenerate with `updpkgsums` once the release tarball for this version exists.
-sha256sums=('SKIP')
+sha256sums=('8265e4c96578970a3fd4ba05d3a74ca86591a449e381e6dbc66ee50fe05b980a')
 
 prepare() {
   cd "$pkgname-$pkgver"
