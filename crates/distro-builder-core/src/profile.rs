@@ -1149,15 +1149,11 @@ pub struct InstallerBinaries {
 pub fn locate_installer_binaries() -> Option<InstallerBinaries> {
     let mut candidates: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
-        if let Some(dir) = exe.parent() {
-            candidates.push(dir.to_path_buf());
-            // `cargo test` binaries live in `target/<profile>/deps/`, one level
-            // below where `cargo build`'s own binaries land - check that too so
-            // integration tests find the sibling installer binaries.
-            if let Some(parent) = dir.parent() {
-                candidates.push(parent.to_path_buf());
-            }
-        }
+        // Next to our own binary first. `cargo test` binaries live deeper than
+        // `cargo build`'s: in `target/<profile>/deps/`, and since Cargo's new
+        // layout in `target/<profile>/build/<crate>/<hash>/out/`. So look in the
+        // parent directories too.
+        candidates.extend(exe.ancestors().skip(1).take(5).map(Path::to_path_buf));
     }
     candidates.push(PathBuf::from("/usr/lib/distro-builder/bin"));
     candidates.push(PathBuf::from("/usr/local/lib/distro-builder/bin"));
