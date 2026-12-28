@@ -20,7 +20,7 @@ grafischen Installer** für PCs oder ein **fertiges Image für ARM64 und den Ras
 - **Grafischer Installer:** Installation **offline direkt von der ISO**, mehrere Festplatten (`/home`, Datenlaufwerke, btrfs-RAID 1), **LUKS2-Verschlüsselung**, ext4 oder btrfs, GRUB oder systemd-boot
 - **Bauen:** ein Klick, Fortschritt und Log, danach die ISO direkt in QEMU testen
 
-> **Projektstatus 0.1.0 – frühe Version.** Profilerzeugung, Oberflächen und Downloads sind
+> **Projektstatus 0.2.0 – frühe Version.** Profilerzeugung, Oberflächen und Downloads sind
 > getestet (siehe [Tests](#entwicklung)). Der komplette Ablauf aus ISO-Build und Installation
 > auf echter Hardware ist noch nicht umfassend erprobt. Teste deine ISO zuerst in einer VM.
 > Der Installer **löscht die gewählten Festplatten vollständig**.
@@ -30,15 +30,13 @@ grafischen Installer** für PCs oder ein **fertiges Image für ARM64 und den Ras
 ### Arch Linux
 
 ```bash
-sudo pacman -S --needed git base-devel rust gtk4 libadwaita archiso polkit
 git clone https://github.com/bonbon08/distro-builder.git
 cd distro-builder
-make build
-sudo make -o build install   # nach /usr, ohne neu zu bauen; entfernen mit sudo make uninstall
+makepkg -si
 ```
 
-> Das `PKGBUILD` lädt das Release v0.1.0. Das ist noch die alte Python-Version, deshalb funktioniert `makepkg -si`
-> erst wieder mit dem nächsten Release.
+Das fertige Paket liegt auch unter [Releases](https://github.com/bonbon08/distro-builder/releases)
+(`sudo pacman -U distro-builder-*.pkg.tar.zst`).
 
 ### Direkt aus dem Quellordner
 

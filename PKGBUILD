@@ -1,6 +1,6 @@
 # Maintainer: bonbon08 <mail@jan-schmitt.eu>
 pkgname=distro-builder
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Baukasten für eigene Arch-basierte Linux-Distributionen: GUI, archiso-ISO und grafischer Installer"
 arch=('x86_64')
