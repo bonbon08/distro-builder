@@ -56,8 +56,16 @@ const BUILD_STAGES: &[(&str, f64, &str)] = &[
     ),
     ("==> Komprimiere Image", 0.90, "Image wird komprimiert"),
     // CMF Phone 1 (templates/phone-build.sh)
-    ("==> Hole cmf-phone1-arch", 0.01, "cmf-phone1-arch wird geladen"),
-    ("==> Kernel-Quellen von Nothing", 0.03, "Kernel-Quellen werden geladen"),
+    (
+        "==> Hole cmf-phone1-arch",
+        0.01,
+        "cmf-phone1-arch wird geladen",
+    ),
+    (
+        "==> Kernel-Quellen von Nothing",
+        0.03,
+        "Kernel-Quellen werden geladen",
+    ),
     (
         "==> Baue Kernel und Module",
         0.05,
@@ -74,7 +82,11 @@ const BUILD_STAGES: &[(&str, f64, &str)] = &[
         0.60,
         "Branding und Einstellungen",
     ),
-    ("==> Erzeuge Flash-Dateien", 0.95, "Flash-Dateien werden erzeugt"),
+    (
+        "==> Erzeuge Flash-Dateien",
+        0.95,
+        "Flash-Dateien werden erzeugt",
+    ),
 ];
 
 const IMAGE_SUFFIXES: &[&str] = &[".iso", ".img", ".img.zst", ".img.xz", ".simg"];
@@ -111,9 +123,19 @@ fn arm_tools_ready(phone: bool) -> bool {
         || Path::new("/proc/sys/fs/binfmt_misc/qemu-aarch64").exists()
         || Path::new("/usr/lib/binfmt.d/qemu-aarch64-static.conf").exists();
     let phone_ok = !phone
-        || ["img2simg", "mkbootimg", "fastboot", "fsck.erofs", "lz4", "cpio", "git", "make", "bc"]
-            .iter()
-            .all(|t| which(t));
+        || [
+            "img2simg",
+            "mkbootimg",
+            "fastboot",
+            "fsck.erofs",
+            "lz4",
+            "cpio",
+            "git",
+            "make",
+            "bc",
+        ]
+        .iter()
+        .all(|t| which(t));
     which("arch-chroot") && emulated && phone_ok
 }
 

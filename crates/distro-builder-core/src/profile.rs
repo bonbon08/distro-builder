@@ -1578,7 +1578,8 @@ fn image_overlay(cfg: &Config, air: &Path) -> std::io::Result<()> {
     if C::is_phone(cfg) {
         // growfs, Bootloader und Netzwerk richtet cmf-phone1-arch selbst ein
         return write_file(
-            &air.join("etc/systemd/system").join(format!("{gid}-pacman-init.service")),
+            &air.join("etc/systemd/system")
+                .join(format!("{gid}-pacman-init.service")),
             &pacman_init_unit(&g.name),
         );
     }
@@ -1606,7 +1607,8 @@ fn image_overlay(cfg: &Config, air: &Path) -> std::io::Result<()> {
         ),
     )?;
     write_file(
-        &air.join("etc/systemd/system").join(format!("{gid}-pacman-init.service")),
+        &air.join("etc/systemd/system")
+            .join(format!("{gid}-pacman-init.service")),
         &pacman_init_unit(&g.name),
     )?;
     Ok(())
@@ -1710,7 +1712,10 @@ fn nothing_image_script(cfg: &Config) -> String {
 /// Zweite Stufe auf dem Telefon (scripts/setup-phone.sh von cmf-phone1-arch).
 /// `$REPO` setzt phone-build.sh davor, `$1` ist das Halium-Image.
 fn phone_stage2_script(cfg: &Config) -> String {
-    let mut lines = vec![format!("export SUDO_PASS={}", quote_str(&cfg.image.password))];
+    let mut lines = vec![format!(
+        "export SUDO_PASS={}",
+        quote_str(&cfg.image.password)
+    )];
     if cfg.packages.desktop != "nothing" {
         lines.push("export PHOSH=1".to_string());
     }
@@ -2207,7 +2212,10 @@ mod tests {
             check_bash(&pth.script);
             check_bash(&prof.join("setup.sh"));
             let script = fs::read_to_string(&pth.script).unwrap();
-            assert!(!script.contains("@@"), "unersetzter Platzhalter in build.sh");
+            assert!(
+                !script.contains("@@"),
+                "unersetzter Platzhalter in build.sh"
+            );
             assert!(script.contains(&format!("PHONE_PROFILE={profile}\n")));
             assert!(script.contains(C::PHONE_REPO_URL));
             assert!(script.contains("scripts/build-rootfs.sh"));
@@ -2221,13 +2229,24 @@ mod tests {
             assert!(!setup.contains("testos-growfs"));
             assert!(!setup.contains("@@"), "unersetzter Platzhalter in setup.sh");
             let pkgs = fs::read_to_string(prof.join("packages.txt")).unwrap();
-            for p in ["linux-aarch64", "linux-firmware", "grub", C::NOTHING_PKG, "sddm"] {
-                assert!(!pkgs.lines().any(|l| l == p), "{desktop}: {p} im Telefon-Image");
+            for p in [
+                "linux-aarch64",
+                "linux-firmware",
+                "grub",
+                C::NOTHING_PKG,
+                "sddm",
+            ] {
+                assert!(
+                    !pkgs.lines().any(|l| l == p),
+                    "{desktop}: {p} im Telefon-Image"
+                );
             }
             let conf = fs::read_to_string(prof.join("pacman.conf")).unwrap();
             assert!(conf.contains("DisableSandbox"));
             assert!(conf.contains("Architecture = aarch64"));
-            assert!(prof.join("airootfs/etc/systemd/system/testos-pacman-init.service").is_file());
+            assert!(prof
+                .join("airootfs/etc/systemd/system/testos-pacman-init.service")
+                .is_file());
             assert!(!prof.join("airootfs/usr/local/bin/testos-growfs").exists());
         }
     }
@@ -2239,7 +2258,10 @@ mod tests {
         cfg.build.arch = C::PHONE.into();
         cfg.packages.desktop = "kde".into();
         let (errors, _) = C::validate(&cfg);
-        assert!(errors.iter().any(|e| e.contains("CMF Phone 1")), "{errors:?}");
+        assert!(
+            errors.iter().any(|e| e.contains("CMF Phone 1")),
+            "{errors:?}"
+        );
     }
 
     #[test]
@@ -2260,7 +2282,8 @@ mod tests {
         let pkgs = fs::read_to_string(prof.join("packages.txt")).unwrap();
         assert!(!pkgs.lines().any(|l| l == C::NOTHING_PKG));
         assert!(pkgs.lines().any(|l| l == "wlroots0.20"));
-        let auto = fs::read_to_string(prof.join("airootfs/etc/sddm.conf.d/autologin.conf")).unwrap();
+        let auto =
+            fs::read_to_string(prof.join("airootfs/etc/sddm.conf.d/autologin.conf")).unwrap();
         assert!(auto.contains("Session=nothing"));
     }
 
@@ -2296,7 +2319,8 @@ mod tests {
         let pkgs = fs::read_to_string(pth.profile.join("packages.x86_64")).unwrap();
         assert!(pkgs.lines().any(|l| l == C::NOTHING_PKG));
         if bins.is_some() {
-            let json = fs::read_to_string(pth.profile.join("airootfs/etc/distro-installer.json")).unwrap();
+            let json =
+                fs::read_to_string(pth.profile.join("airootfs/etc/distro-installer.json")).unwrap();
             assert!(json.contains("\"allow_online\": false"));
         }
     }

@@ -35,7 +35,11 @@ pub fn page(ctx: &Rc<Ctx>) -> adw::PreferencesPage {
         .collect();
     let desktop_row = ctx.combo_row(
         &base,
-        if phone { "Oberfläche" } else { "Desktop-Umgebung" },
+        if phone {
+            "Oberfläche"
+        } else {
+            "Desktop-Umgebung"
+        },
         &desktops,
         |cfg| cfg.packages.desktop.clone(),
         |cfg, v| cfg.packages.desktop = v,

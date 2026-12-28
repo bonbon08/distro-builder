@@ -649,7 +649,10 @@ pub fn kernels_for(cfg: &Config) -> Vec<(&'static str, &'static str)> {
             ("linux-rpi", "Raspberry Pi (Pi 4/400/5)"),
             ("linux-rpi-16k", "Raspberry Pi 5 (16K-Seiten, schneller)"),
         ],
-        PHONE => vec![("tetris-6.1", "Nothing-Kernel 6.1 (wird aus den Quellen gebaut)")],
+        PHONE => vec![(
+            "tetris-6.1",
+            "Nothing-Kernel 6.1 (wird aus den Quellen gebaut)",
+        )],
         _ => kernels(),
     }
 }
@@ -1969,7 +1972,8 @@ fn validate_phone(cfg: &Config, errors: &mut Vec<String>, warnings: &mut Vec<Str
     }
     if img.size_gb < 8 {
         errors.push(
-            "Das Telefon-Image muss beim Bauen mindestens 8 GB groß sein (es schrumpft danach).".to_string(),
+            "Das Telefon-Image muss beim Bauen mindestens 8 GB groß sein (es schrumpft danach)."
+                .to_string(),
         );
     }
     if cfg.ai.ollama {
