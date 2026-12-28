@@ -2,6 +2,8 @@
 
 ## 0.2.0 – 2026-12-28
 
+- Neuer Desktop **Nothing** ([Nothing_Wayland](https://github.com/bonbon08/Nothing_Wayland)): `nothing-de` wird beim Bauen aus den Quellen gebaut (ISO: auf dem Rechner in ein lokales Repo, ARM: im Image), Anmeldung über SDDM; der Installer installiert damit nur von der ISO
+- Neue Plattform **CMF Phone 1**: baut mit [cmf-phone1-arch](https://github.com/bonbon08/cmf-phone1-arch) Kernel, Boot-Images und Grundsystem und spielt Branding, Pakete und Einstellungen ein; heraus kommen `userdata`-Image, Boot-Images, `flash.sh` und `zweite-stufe.sh`. Oberflächen: Nothing-Shell, Phosh, GNOME über RDP oder Server
 - Behoben: Absturz (Stack Overflow) beim Bauen, sobald KI-Modelle vorinstalliert werden – die Download-Puffer lagen auf dem Stack des Hintergrund-Threads
 - Behoben: Das Arch-Paket ließ sich nicht linken (`ring` mit LTO); das `PKGBUILD` schaltet LTO ab
 - Behoben: Die Tests für den Installer fanden mit neuem Cargo die gebauten Programme nicht
