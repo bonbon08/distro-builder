@@ -30,10 +30,15 @@ grafischen Installer** für PCs oder ein **fertiges Image für ARM64 und den Ras
 ### Arch Linux
 
 ```bash
+sudo pacman -S --needed git base-devel rust gtk4 libadwaita archiso polkit
 git clone https://github.com/bonbon08/distro-builder.git
 cd distro-builder
-makepkg -si
+make build
+sudo make -o build install   # nach /usr, ohne neu zu bauen; entfernen mit sudo make uninstall
 ```
+
+> Das `PKGBUILD` lädt das Release v0.1.0. Das ist noch die alte Python-Version, deshalb funktioniert `makepkg -si`
+> erst wieder mit dem nächsten Release.
 
 ### Direkt aus dem Quellordner
 
